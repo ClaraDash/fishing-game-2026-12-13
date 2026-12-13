@@ -1,0 +1,25 @@
+/* Mistharbour Ledger page shell: centre the 1280x720 canvas, scale to the window. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0a141e; min-height: 100vh; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(1100px 620px at 50% 38%, #16303f 0%, #0a141e 70%);
+}
+#stage { width: min(1280px, 100vw); padding: 10px; }
+#game {
+  display: block; width: 100%; height: auto; aspect-ratio: 1280 / 720;
+  border-radius: 14px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(140, 190, 200, 0.25);
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+#foot { color: #7e97a0; font-size: 13px; text-align: center; margin: 10px 0 2px; }
+/* Screenshot presets (?shot=1..4) render the canvas edge-to-edge at 1280x720. */
+body.shot { background: #000; display: block; overflow: hidden; }
+body.shot #stage { width: 1280px; height: 720px; padding: 0; margin: 0; }
+body.shot #game { width: 1280px; height: 720px; border-radius: 0; box-shadow: none; }
+body.shot #foot { display: none; }
+#testlog {
+  position: fixed; inset: 16px auto auto 16px; z-index: 9; margin: 0;
+  background: rgba(8, 18, 26, 0.96); color: #b8f0c8; padding: 16px 20px;
+  border-radius: 12px; font: 14px/1.55 ui-monospace, monospace; white-space: pre-wrap;
+}
