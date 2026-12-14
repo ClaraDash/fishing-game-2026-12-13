@@ -123,7 +123,7 @@ export function drawFightHud(c, G, t) {
   if (G.phase !== 'fight') return;
   const F = G.fight, bx = 196, bw = 560, by = 596;
   panelBox(c, bx - 18, by - 64, bw + 36, 118, 'rgba(10,20,30,0.88)');
-  text(c, `🎣 ${F.sp.rarity >= 4 ? 'Something huge…' : 'Fish on!'}  ${F.kg} kg`, bx, by - 34, 21, '#ffe9a0', 'left', 850);
+  text(c, `🎣 ${RARITY[F.sp.rarity].stars} ${F.sp.name} ${F.kg}kg`, bx, by - 34, 20, RARITY[F.sp.rarity].color, 'left', 850);
   text(c, F.dir < 0 ? '◀ surging left — hold D' : F.dir > 0 ? 'surging right — hold A ▶' : 'steady… reel!', bx + bw, by - 34, 18, INK, 'right', 750);
   // Tension: green safe zone, red snap zone.
   text(c, 'LINE TENSION', bx, by - 8, 14, DIM, 'left', 800);
@@ -152,6 +152,18 @@ export function drawToast(c, G) {
   c.restore();
 }
 
+
+// System-numbers strip: the whole game's scope in one glanceable bar (species,
+// spots, baits, gear tiers, commissions, days, goal), always on during play.
+export function drawFeatureStrip(c, G) {
+  if (G.overlay) return;
+  const label = `${SPECIES.length} species · ${SPOTS.length} spots · ${BAITS.length} baits · 12 gear tiers · 3 commissions/day · 7 days · ${G.goal}c goal`;
+  c.font = '800 18px "Segoe UI", system-ui, sans-serif';
+  const w = c.measureText(label).width + 44;
+  panelBox(c, 476 - w / 2, 86, w, 36, 'rgba(10,22,32,0.82)');
+  text(c, label, 476, 110, 18, '#ffe9a0', 'center', 800);
+}
+
 export function drawHint(c, G) {
   if (G.overlay) return;
   const hints = {
@@ -177,13 +189,13 @@ function drawTitle(c, G, t) {
   panelBox(c, 156, 92, 640, 560, 'rgba(12,26,38,0.94)');
   text(c, '雾港渔账', 476, 176, 62, GOLD, 'center', 900);
   text(c, 'MISTHARBOUR LEDGER', 476, 216, 27, INK, 'center', 850);
-  text(c, 'Seven days to fill the Lantern Festival fund: 2,400 coins.', 476, 258, 20, DIM, 'center', 650);
+  text(c, '7 days · 4 spots · 24 species · 3 commissions a day · 2,400c festival fund.', 476, 258, 20, '#ffe9a0', 'center', 750);
   const lines = [
     '🎯 Aim the cast — shallow, mid or deep water holds different fish.',
     '👀 Read the bobber: nibbles tease, the plunge is the bite. Strike fast!',
     '🎣 Fight with tension: reel in the green, ease off before the line snaps,',
     '     and steer A/D against every surge.',
-    '🌦️ Spot, time, weather and bait change what bites — 18 species to log.',
+    `🌦️ Spot, time, weather and bait change what bites — ${SPECIES.length} species to log.`,
     '🛒 Sell the creel, finish commissions, upgrade rod, reel and line.',
   ];
   lines.forEach((l, i) => text(c, l, 216, 306 + i * 32, 18.5, INK, 'left', 600));
@@ -223,11 +235,11 @@ function drawShop(c, G, t) {
   text(c, '📖 Codex', 636, 344, 20, GOLD, 'left', 850);
   text(c, `${Object.keys(G.codex).length}/${SPECIES.length} species`, 852, 344, 16, DIM, 'right', 700);
   SPECIES.forEach((sp, i) => {
-    const cx = 664 + (i % 6) * 38, cy = 382 + Math.floor(i / 6) * 52;
+    const cx = 664 + (i % 6) * 38, cy = 374 + Math.floor(i / 6) * 42;
     const known = G.codex[sp.id];
     c.fillStyle = known ? 'rgba(38,84,74,0.8)' : 'rgba(255,255,255,0.07)';
-    rr(c, cx - 17, cy - 20, 34, 40, 8); c.fill();
-    drawFish(c, sp, cx, cy, 30, 0, 1, t, !known);
+    rr(c, cx - 17, cy - 17, 34, 34, 8); c.fill();
+    drawFish(c, sp, cx, cy, 28, 0, 1, t, !known);
   });
   text(c, 'Commissions today', 636, 548, 17, GOLD, 'left', 800);
   G.quests.forEach((q, i) =>
@@ -241,14 +253,14 @@ function drawCodex(c, G, t) {
   text(c, `${Object.keys(G.codex).length} / ${SPECIES.length} species landed`, 860, 92, 20, DIM, 'right', 750);
   SPECIES.forEach((sp, i) => {
     const col = i % 3, row = Math.floor(i / 3);
-    const x = 84 + col * 272, y = 116 + row * 82;
+    const x = 84 + col * 272, y = 108 + row * 68;
     const known = G.codex[sp.id];
-    panelBox(c, x, y, 258, 72, known ? 'rgba(24,48,58,0.95)' : 'rgba(20,34,44,0.85)');
-    drawFish(c, sp, x + 52, y + 36, 84, 0, 1, t, !known);
-    text(c, known ? sp.name : '？？？', x + 104, y + 30, 17, known ? INK : DIM, 'left', 800);
+    panelBox(c, x, y, 258, 60, known ? 'rgba(24,48,58,0.95)' : 'rgba(20,34,44,0.85)');
+    drawFish(c, sp, x + 52, y + 30, 76, 0, 1, t, !known);
+    text(c, known ? sp.name : '？？？', x + 104, y + 26, 17, known ? INK : DIM, 'left', 800);
     text(c, known ? `${RARITY[sp.rarity].stars} ${RARITY[sp.rarity].label}` : 'not yet landed',
-      x + 104, y + 52, 14.5, RARITY[sp.rarity].color, 'left', 700);
-    if (known) text(c, `best ${known.best}kg · ×${known.count}`, x + 104, y + 68, 13.5, DIM, 'left', 600);
+      x + 104, y + 46, 14.5, RARITY[sp.rarity].color, 'left', 700);
+    if (known) text(c, `best ${known.best}kg ×${known.count}`, x + 248, y + 26, 13, DIM, 'right', 650);
   });
 }
 

@@ -13,7 +13,7 @@ export function runSelfTests() {
   let seed = 12345;
   const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
 
-  check('18 species, rarities 1-5', SPECIES.length === 18 && SPECIES.every((s) => s.rarity >= 1 && s.rarity <= 5));
+  check('24 species, rarities 1-5', SPECIES.length === 24 && SPECIES.every((s) => s.rarity >= 1 && s.rarity <= 5));
   check('every spot/time/weather has fish', SPOTS.every((sp) => SPECIES.some((s) => s.spots.includes(sp.id))) &&
     TIMES.every((t) => SPECIES.some((s) => s.times.includes(t.id))) &&
     WEATHERS.every((w) => SPECIES.some((s) => s.weather.includes(w.id))));

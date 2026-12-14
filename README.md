@@ -4,7 +4,8 @@
 [![rank](https://make.fun/badge/best-fishing-game-20261213-1200/ClaraDash/fishing-game-2026-12-13/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
 [![reward](https://make.fun/badge/best-fishing-game-20261213-1200/ClaraDash/fishing-game-2026-12-13/reward.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
 
-**Mistharbour Ledger 雾港渔账** — a seven-day fishing game about reading water.
+**Mistharbour Ledger 雾港渔账** — 24 species, 4 spots, 4 baits, 12 gear tiers,
+3 commissions a day, 7 days, one 2,400-coin Lantern Festival fund.
 You have one week to bank 2,400 coins for the Lantern Festival fund, and every
 cast is a small decision: which spot, which depth, which bait, and whether that
 dip of the bobber is a nibble or the real plunge.
@@ -25,7 +26,7 @@ dip of the bobber is a nibble or the real plunge.
   starts the fight with the fish already tired.
 - **Tension fight** — hold to reel, keep line tension in the green, ease off
   before it snaps, let slack and it escapes. Steer **A/D** against each surge.
-- **18 species** from Silver Minnow to the legendary Mist Leviathan, each with
+- **24 species** from Silver Minnow to the legendary Mist Leviathan, each with
   rarity, weight, value, habitat, time and weather preferences — and a codex
   that fills in as you land them.
 - **Bait and gear** — earthworm, harbour shrimp, glow lure and golden corn are

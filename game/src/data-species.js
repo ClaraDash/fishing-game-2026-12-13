@@ -1,4 +1,4 @@
-// data-species.js — the 18 fish of Mistharbour, their rarity, value, habitat and looks.
+// data-species.js — the 24 fish of Mistharbour, their rarity, value, habitat and looks.
 // Every species names the spots, times of day and weather it favours, so where and when
 // you cast (and which bait you spend) genuinely changes what can bite.
 
@@ -32,6 +32,12 @@ export const SPECIES = [
   { id:'crab',     name:'Tide Crab',       cn:'潮蟹',   rarity:2, value:40,  kg:[0.3,1.2],   spots:['pier','reed'],          times:['noon','dusk','night'],weather:['sun','rain'],               depth:0, fight:0.22, body:'#c2543a', belly:'#e8a888', fin:'#8a3424', pattern:'plain', crab:true },
   { id:'squid',    name:'Ink Squid',       cn:'墨乌贼', rarity:3, value:120, kg:[0.5,2.2],   spots:['channel','pier'],       times:['night','dusk'],       weather:['fog','rain'],               depth:2, fight:0.48, body:'#9a7ab8', belly:'#e2d4f2', fin:'#6a4e8a', pattern:'spots', squid:true },
   { id:'leviathan',name:'Mist Leviathan',  cn:'雾海巨兽',rarity:5, value:1500,kg:[20,48],     spots:['fogbay','channel'],     times:['night','dawn'],       weather:['fog'],                      depth:2, fight:0.97, body:'#3d5a6e', belly:'#b8d4de', fin:'#ffc94d', pattern:'glow', long:true },
+  { id:'dace',     name:'Dawn Dace',       cn:'晨鲦',   rarity:1, value:10,  kg:[0.1,0.6],   spots:['reed','fogbay'],         times:['dawn','dusk'],        weather:['sun','fog','breeze'],       depth:0, fight:0.12, body:'#e8b04b', belly:'#fdf3d8', fin:'#c97e2e', pattern:'plain' },
+  { id:'herring',  name:'Brine Herring',   cn:'盐鲱',   rarity:1, value:16,  kg:[0.2,0.8],   spots:['pier','channel'],        times:['noon','dusk','night'],weather:['breeze','rain'],            depth:1, fight:0.2,  body:'#7fb3c8', belly:'#eef6f8', fin:'#4e7d96', pattern:'stripes' },
+  { id:'goby',     name:'Coral Goby',      cn:'珊瑚虾虎',rarity:2, value:58,  kg:[0.3,1.4],   spots:['pier','reed'],           times:['noon','dusk'],        weather:['sun','breeze'],             depth:0, fight:0.3,  body:'#e0654a', belly:'#f9dcc8', fin:'#a83e26', pattern:'spots' },
+  { id:'ray',      name:'Storm Ray',       cn:'风暴鳐', rarity:3, value:165, kg:[3,11],      spots:['channel','fogbay'],      times:['dusk','night','dawn'],weather:['rain','breeze'],            depth:2, fight:0.72, body:'#5a6e8a', belly:'#d4dee8', fin:'#ffc94d', pattern:'spots', long:true },
+  { id:'cod',      name:'Velvet Cod',      cn:'丝绒鳕', rarity:3, value:140, kg:[1.8,7],     spots:['channel','pier'],        times:['night','dawn','noon'],weather:['fog','rain','breeze'],      depth:2, fight:0.6,  body:'#8a5a7a', belly:'#e8d4e2', fin:'#5e3a52', pattern:'spots' },
+  { id:'marlin',   name:'Aurora Marlin',   cn:'极光旗鱼',rarity:4, value:420, kg:[9,30],      spots:['channel','fogbay'],      times:['dawn','dusk'],        weather:['breeze','sun','fog'],       depth:2, fight:0.9,  body:'#2e8a9a', belly:'#e2f2ee', fin:'#e0654a', pattern:'stripes', long:true, glow:true },
 ];
 
 export const speciesById = (id) => SPECIES.find((s) => s.id === id);

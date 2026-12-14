@@ -562,8 +562,43 @@ function drawAim(c, G, t) {
   }
 }
 
+
+// Festival lantern strings over the harbour: two sagging lines of glowing
+// lanterns, lit brightest at dusk and night — the fund the ledger fills.
+function drawLanternStrings(c, G, t) {
+  const lit = G.time === 'dusk' || G.time === 'night' ? 1 : G.time === 'dawn' ? 0.55 : 0.3;
+  const cols = ['#e0654a', '#ffc94d', '#3fae9c', '#e88ab0', '#5db9e8'];
+  for (const [y0, sag, n, r] of [[118, 46, 9, 13], [168, 38, 7, 10]]) {
+    c.strokeStyle = 'rgba(20,26,34,0.55)'; c.lineWidth = 2;
+    c.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const u = i / 40, x = 24 + u * (GEO.PANEL_X - 48);
+      const y = y0 + Math.sin(u * Math.PI) * sag;
+      i ? c.lineTo(x, y) : c.moveTo(x, y);
+    }
+    c.stroke();
+    for (let i = 0; i < n; i++) {
+      const u = (i + 0.5) / n, x = 24 + u * (GEO.PANEL_X - 48);
+      const y = y0 + Math.sin(u * Math.PI) * sag + r + 4 + Math.sin(t * 1.6 + i * 1.7) * 2;
+      const col = cols[i % cols.length];
+      c.save();
+      c.globalAlpha = 0.35 + 0.65 * lit;
+      c.shadowColor = col; c.shadowBlur = 22 * lit;
+      c.fillStyle = col;
+      c.beginPath(); c.ellipse(x, y, r * 0.82, r, 0, 0, 7); c.fill();
+      c.shadowBlur = 0;
+      c.fillStyle = 'rgba(255,246,218,0.85)';
+      c.beginPath(); c.ellipse(x, y, r * 0.34, r * 0.55, 0, 0, 7); c.fill();
+      c.fillStyle = '#3a2c20'; c.fillRect(x - r * 0.4, y - r - 3, r * 0.8, 4);
+      c.fillRect(x - 1, y + r, 2, 7);
+      c.restore();
+    }
+  }
+}
+
 export function drawScene(c, G, t) {
   drawSky(c, G, t);
+  drawLanternStrings(c, G, t);
   drawWater(c, G, t);
   drawAim(c, G, t);
   drawDockAndBoat(c, G, t);

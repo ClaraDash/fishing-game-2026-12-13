@@ -7,7 +7,7 @@ import { SPOTS, TIMES, nextWeather } from './spots-weather.js';
 import { BAITS, buyItem, sellCreel, makeQuests, questProgress, settleDay } from './economy-quests.js';
 import { pickSpecies, biteDelay, nibbleCount, judgeStrike, tensionStep, castDepth } from './cast-reel.js';
 import { GEO, drawScene } from './render-scene.js';
-import { drawSidePanel, drawFightHud, drawToast, drawHint, drawOverlays, buttonRects } from './render-panels.js';
+import { drawSidePanel, drawFightHud, drawToast, drawHint, drawOverlays, drawFeatureStrip, buttonRects } from './render-panels.js';
 import { unlockAudio, setMuted, isMuted, sfx } from './audio-synth.js';
 import { runSelfTests } from './selftest.js';
 
@@ -328,18 +328,18 @@ function applyShot(n) {
       coins: 486, banked: 1120, stamina: 62, bait: 'shrimp',
       baits: { worm: 8, shrimp: 6, glow: 2, corn: 3 }, gear: { rod: 1, reel: 1, line: 1 } });
     seedLedger([['mackerel', 0.8], ['seabass', 3.1], ['perch', 0.6], ['salmon', 4.2], ['bream', 1.7]],
-      ['minnow', 'perch', 'carp', 'mackerel', 'trout', 'seabass', 'salmon', 'bream']);
+      ['minnow', 'perch', 'carp', 'mackerel', 'trout', 'seabass', 'salmon', 'bream', 'dace', 'herring', 'goby', 'pike', 'crab', 'cod']);
     G.quests = [
       { kind: 'species', speciesId: 'salmon', need: 1, got: 1, reward: 210, done: true, label: 'Land an Ember Salmon' },
       { kind: 'count', need: 6, got: 5, reward: 148, done: false, label: 'Land 6 fish today' },
       { kind: 'rarity', rarity: 3, need: 1, got: 1, reward: 220, done: true, label: 'Rare★★★+ fish' },
     ];
-    const sp = speciesById('sturgeon');
+    const sp = speciesById('marlin');
     G.phase = 'fight';
-    G.fight = { sp, kg: 11.4, value: catchValue(sp, 11.4), perfect: false, dist: 0.46, stamina: 0.44,
-      tension: 0.68, dir: -1, surge: 0.8, surgeT: 1, x: 640, y: GEO.WATER_Y + 74, depthY: 52,
-      size: 208, angle: -0.3, newSpecies: true };
-    toast('🎣 Fish on! Counter the surge — keep tension in the green!', 99);
+    G.fight = { sp, kg: 14.6, value: catchValue(sp, 14.6), perfect: false, dist: 0.46, stamina: 0.44,
+      tension: 0.68, dir: -1, surge: 0.8, surgeT: 1, x: 648, y: GEO.WATER_Y + 66, depthY: 52,
+      size: 264, angle: -0.38, newSpecies: true };
+    toast('🎣 EPIC Aurora Marlin on! Counter the surge — tension in the green!', 99);
   } else if (n === 2) { // dawn fog, the bite moment in Fog Bay
     Object.assign(G, { day: 2, time: 'dawn', timeIdx: 0, weather: 'fog', spot: 'fogbay',
       coins: 264, banked: 430, stamina: 84, bait: 'glow',
@@ -354,7 +354,7 @@ function applyShot(n) {
       coins: 724, banked: 1580, stamina: 71, bait: 'corn',
       baits: { worm: 6, shrimp: 4, glow: 3, corn: 5 }, gear: { rod: 1, reel: 2, line: 1 } });
     seedLedger([['carp', 2.4], ['mackerel', 0.9], ['crab', 0.7], ['seabass', 2.8]],
-      ['minnow', 'perch', 'carp', 'catfish', 'trout', 'mackerel', 'bream', 'pike', 'seabass', 'crab']);
+      ['minnow', 'perch', 'carp', 'catfish', 'trout', 'mackerel', 'bream', 'pike', 'seabass', 'crab', 'dace', 'herring', 'goby', 'ray']);
     G.phase = 'aim'; G.overlay = 'shop';
   } else if (n === 4) { // night settlement, rare best catch
     Object.assign(G, { day: 5, time: 'night', timeIdx: 3, weather: 'fog', spot: 'fogbay',
@@ -388,6 +388,7 @@ function frame(now) {
   update(dt, t);
   drawScene(ctx, G, t);
   drawSidePanel(ctx, G, t);
+  drawFeatureStrip(ctx, G);
   drawFightHud(ctx, G, t);
   drawHint(ctx, G);
   drawToast(ctx, G);
